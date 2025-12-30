@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leena Nawar Almutairi | QA Automation Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A0E27;
+            --secondary: #1A1F3A;
+            --accent: #00FFA3;
+            --accent-purple: #B794F6;
+            --text: #E8E9F3;
+            --text-dim: #9BA0B7;
+            --border: rgba(255, 255, 255, 0.1);
+            --glow: rgba(0, 255, 163, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 163, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 163, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 163, 0.05) 0%, transparent 50%);
+            z-index: 0;
+            animation: gradientRotate 30s linear infinite;
+        }
+
+        @keyframes gradientRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 163, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 var(--glow); }
+            50% { box-shadow: 0 0 20px 5px var(--glow); }
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 30px var(--glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+            animation: fadeInUp 0.8s ease both;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            max-width: 700px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dim);
+        }
+
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-list li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-dim);
+            border-left: 2px solid var(--border);
+        }
+
+        .experience-list li::before {
+            content: '▸';
+            position: absolute;
+            left: -2px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .experience-list li:hover {
+            border-left-color: var(--accent);
+            color: var(--text);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(0, 255, 163, 0.1);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            padding: 0.4rem 0;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .skill-card li::before {
+            content: '→ ';
+            color: var(--accent);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .projects-coming-soon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .coming-soon-card {
+            background: var(--secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 4rem 3rem;
+            text-align: center;
+            max-width: 700px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coming-soon-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+        }
+
+        .coming-soon-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .coming-soon-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .coming-soon-card > p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .coming-soon-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            background: rgba(0, 255, 163, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 163, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(0, 255, 163, 0.1);
+            border-color: rgba(0, 255, 163, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+        }
+
+        .feature-item span:last-child {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .coming-soon-note {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .inline-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .inline-link:hover {
+            color: var(--accent-purple);
+            text-decoration: underline;
+        }
+
+        .project-card {
+            background: var(--secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            min-height: 300px;
+        }
+
+        .project-card:hover {
+            transform: translateX(10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 50px rgba(0, 255, 163, 0.15);
+        }
+
+        .project-number {
+            background: linear-gradient(135deg, rgba(0, 255, 163, 0.1), rgba(183, 148, 246, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent);
+            opacity: 0.3;
+        }
+
+        .project-content {
+            padding: 2.5rem;
+        }
+
+        .project-content h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .project-content p {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(0, 255, 163, 0.1);
+            border: 1px solid rgba(0, 255, 163, 0.3);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--accent);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--accent-purple);
+            text-decoration: underline;
+        }
+
+        /* Posts Section */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .post-card {
+            background: var(--secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .post-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .post-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .post-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .read-more {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .post-card:hover .read-more {
+            transform: translateX(5px);
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-form-container {
+            background: var(--secondary);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 4rem;
+        }
+
+        .form-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-description {
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 1rem;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 255, 163, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-dim);
+            opacity: 0.6;
+        }
+
+        .testimonial-card {
+            background: var(--secondary);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            position: relative;
+        }
+
+        .no-testimonials {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--secondary);
+            border-radius: 12px;
+            border: 2px dashed var(--border);
+        }
+
+        .no-testimonials-text {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 3rem;
+            color: rgba(0, 255, 163, 0.1);
+        }
+
+        .testimonial-text {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-info h4 {
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info p {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-content p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 2.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--glow);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .project-number {
+                min-height: 150px;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .coming-soon-card {
+                padding: 3rem 2rem;
+            }
+
+            .coming-soon-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .coming-soon-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .coming-soon-icon {
+                font-size: 3rem;
+            }
+
+            .coming-soon-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .feature-item {
+                padding: 0.8rem;
+            }
+        }
+
+        /* Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-gradient"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">LNA</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#posts">Posts</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-tag">⚡ Available for opportunities</div>
+                <h1>Leena Nawar Almutairi</h1>
+                <h2>QA Automation Engineer | Quality Assurance Specialist</h2>
+                <p>Transforming complex testing challenges into efficient automated solutions. Specialized in mobile automation, API testing, and building scalable test frameworks with Python and Appium.</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View Projects →</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Who I Am</div>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a QA Automation Engineer with hands-on experience in mobile automation, API testing, and test framework design. My journey in quality assurance has been driven by a passion for precision, efficiency, and continuous improvement.</p>
+                    <p>I successfully transitioned from manual QA to automation testing, building scalable and maintainable automation frameworks using Python and Appium. This transition has allowed me to combine analytical thinking with technical expertise to deliver robust testing solutions.</p>
+                    <p>I'm passionate about quality engineering, automation best practices, and turning complex testing problems into elegant, automated solutions that ensure product excellence and user satisfaction.</p>
+                </div>
+                <div class="experience-list">
+                    <ul>
+                        <li>Mobile test automation using Appium with Page Object Model (POM) design</li>
+                        <li>API testing with REST, JSON validation, and response verification</li>
+                        <li>Writing reusable automation utilities and custom actions</li>
+                        <li>Log analysis and error pattern detection</li>
+                        <li>End-to-end test automation flows (login, navigation, cart, checkout)</li>
+                        <li>Test framework architecture and design patterns</li>
+                        <li>Continuous integration and test reporting</li>
+                        <li>Performance testing and quality metrics analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Technical Expertise</div>
+                <h2 class="section-title">Skills & Technologies</h2>
+                <p class="section-description">A comprehensive toolkit for building robust, scalable automation solutions and ensuring software quality at every level.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card animate-on-scroll">
+                    <div class="skill-icon">📱</div>
+                    <h3>Mobile Automation</h3>
+                    <ul>
+                        <li>Appium (iOS & Android)</li>
+                        <li>Page Object Model (POM)</li>
+                        <li>Mobile test strategies</li>
+                        <li>Device farm integration</li>
+                        <li>Cross-platform testing</li>
+                    </ul>
+                </div>
+                <div class="skill-card animate-on-scroll">
+                    <div class="skill-icon">🔌</div>
+                    <h3>API Testing</h3>
+                    <ul>
+                        <li>REST API automation</li>
+                        <li>JSON validation</li>
+                        <li>Response verification</li>
+                        <li>Postman / Newman</li>
+                        <li>API documentation</li>
+                    </ul>
+                </div>
+                <div class="skill-card animate-on-scroll">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Programming & Tools</h3>
+                    <ul>
+                        <li>Python (PyTest, Unittest)</li>
+                        <li>Selenium WebDriver</li>
+                        <li>Git version control</li>
+                        <li>CI/CD integration</li>
+                        <li>Test reporting tools</li>
+                    </ul>
+                </div>
+                <div class="skill-card animate-on-scroll">
+                    <div class="skill-icon">🏗️</div>
+                    <h3>Test Architecture</h3>
+                    <ul>
+                        <li>Framework design</li>
+                        <li>Design patterns</li>
+                        <li>Reusable utilities</li>
+                        <li>Custom actions library</li>
+                        <li>Modular test structure</li>
+                    </ul>
+                </div>
+                <div class="skill-card animate-on-scroll">
+                    <div class="skill-icon">🔍</div>
+                    <h3>Quality Assurance</h3>
+                    <ul>
+                        <li>Test planning & strategy</li>
+                        <li>Manual testing</li>
+                        <li>Bug tracking & reporting</li>
+                        <li>Test documentation</li>
+                        <li>Quality metrics</li>
+                    </ul>
+                </div>
+                <div class="skill-card animate-on-scroll">
+                    <div class="skill-icon">📊</div>
+                    <h3>Analysis & Reporting</h3>
+                    <ul>
+                        <li>Log analysis</li>
+                        <li>Error pattern detection</li>
+                        <li>Test coverage analysis</li>
+                        <li>Performance metrics</li>
+                        <li>Defect analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Featured Work</div>
+                <h2 class="section-title">Projects</h2>
+                <p class="section-description">Real-world automation solutions demonstrating technical expertise and problem-solving capabilities.</p>
+            </div>
+            <div class="projects-coming-soon">
+                <div class="coming-soon-card animate-on-scroll">
+                    <div class="coming-soon-icon">🚀</div>
+                    <h3>Projects Coming Soon</h3>
+                    <p>I'm currently working on exciting automation projects and test frameworks that will be showcased here soon. Stay tuned!</p>
+                    <div class="coming-soon-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">📱</span>
+                            <span>Mobile Test Automation</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🔌</span>
+                            <span>API Testing Frameworks</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🏗️</span>
+                            <span>Test Architecture Design</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">⚡</span>
+                            <span>Performance Testing Tools</span>
+                        </div>
+                    </div>
+                    <p class="coming-soon-note">Check back soon or <a href="#contact" class="inline-link">contact me</a> to learn more about my current work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Posts Section -->
+    <section id="posts">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Knowledge Sharing</div>
+                <h2 class="section-title">Posts & Articles</h2>
+                <p class="section-description">Insights, experiences, and best practices from the world of QA automation and software testing.</p>
+            </div>
+            <div class="posts-grid">
+                <div class="post-card animate-on-scroll">
+                    <div class="post-date">Coming Soon</div>
+                    <h3>Building Maintainable Test Automation Frameworks</h3>
+                    <p>Key principles and design patterns for creating scalable, maintainable automation frameworks that stand the test of time.</p>
+                    <span class="read-more">Read more →</span>
+                </div>
+                <div class="post-card animate-on-scroll">
+                    <div class="post-date">Coming Soon</div>
+                    <h3>From Manual to Automation: My Testing Journey</h3>
+                    <p>Lessons learned, challenges overcome, and insights gained during my transition from manual QA to automation engineering.</p>
+                    <span class="read-more">Read more →</span>
+                </div>
+                <div class="post-card animate-on-scroll">
+                    <div class="post-date">Coming Soon</div>
+                    <h3>Mobile Test Automation Best Practices</h3>
+                    <p>Practical tips and strategies for effective mobile automation testing using Appium and Page Object Model pattern.</p>
+                    <span class="read-more">Read more →</span>
+                </div>
+                <div class="post-card animate-on-scroll">
+                    <div class="post-date">Coming Soon</div>
+                    <h3>API Testing: Beyond the Basics</h3>
+                    <p>Advanced techniques for comprehensive API testing including validation strategies, error handling, and performance considerations.</p>
+                    <span class="read-more">Read more →</span>
+                </div>
+                <div class="post-card animate-on-scroll">
+                    <div class="post-date">Coming Soon</div>
+                    <h3>The Art of Writing Clean Test Code</h3>
+                    <p>How to write test automation code that is readable, maintainable, and follows software engineering best practices.</p>
+                    <span class="read-more">Read more →</span>
+                </div>
+                <div class="post-card animate-on-scroll">
+                    <div class="post-date">Coming Soon</div>
+                    <h3>Quality Metrics That Actually Matter</h3>
+                    <p>Understanding and implementing meaningful quality metrics that drive real improvements in software quality.</p>
+                    <span class="read-more">Read more →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">What Others Say</div>
+                <h2 class="section-title">Feedback & Testimonials</h2>
+                <p class="section-description">Share your experience working with me! I value professional feedback from colleagues and managers.</p>
+            </div>
+            
+            <!-- Testimonial Submission Form -->
+            <div class="testimonial-form-container animate-on-scroll">
+                <h3 class="form-title">Share Your Feedback</h3>
+                <p class="form-description">Worked with me? I'd love to hear your thoughts!</p>
+                <div class="testimonial-form">
+                    <div class="form-group">
+                        <label for="testimonial-name">Your Name *</label>
+                        <input type="text" id="testimonial-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="testimonial-position">Your Position *</label>
+                        <select id="testimonial-position" required>
+                            <option value="">Select your position</option>
+                            <option value="QA Manager">QA Manager</option>
+                            <option value="QA Team Lead">QA Team Lead</option>
+                            <option value="Senior QA Engineer">Senior QA Engineer</option>
+                            <option value="QA Engineer">QA Engineer</option>
+                            <option value="Automation Engineer">Automation Engineer</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Senior Developer">Senior Developer</option>
+                            <option value="Developer">Developer</option>
+                            <option value="Project Manager">Project Manager</option>
+                            <option value="Product Manager">Product Manager</option>
+                            <option value="Scrum Master">Scrum Master</option>
+                            <option value="Engineering Manager">Engineering Manager</option>
+                            <option value="Technical Lead">Technical Lead</option>
+                            <option value="DevOps Engineer">DevOps Engineer</option>
+                            <option value="Business Analyst">Business Analyst</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="testimonial-company">Company/Organization (Optional)</label>
+                        <input type="text" id="testimonial-company" placeholder="Company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="testimonial-text">Your Feedback *</label>
+                        <textarea id="testimonial-text" rows="5" placeholder="Share your experience working with Leena..." required></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="submitTestimonial()">Submit Feedback</button>
+                </div>
+            </div>
+
+            <!-- Testimonials List (starts empty) -->
+            <div class="testimonials-grid" id="testimonials-list">
+                <!-- Empty by default - testimonials will appear here when submitted -->
+                <div class="no-testimonials animate-on-scroll">
+                    <p class="no-testimonials-text">Be the first to share your feedback! 🌟</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="section-tag">Let's Connect</div>
+                <h2>Ready to Collaborate?</h2>
+                <p>I'm always interested in discussing new opportunities, interesting projects, or potential collaborations in QA automation and software testing.</p>
+                <div class="cta-buttons">
+                    <a href="/cdn-cgi/l/email-protection#553930303b347b3439382021343c273c15302d34382539307b363a38" class="btn btn-primary">Send Email</a>
+                    <a href="https://www.linkedin.com/in/leena-nawar-976094230/" target="_blank" class="btn btn-secondary">Connect on LinkedIn</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/leena15s" target="_blank" class="social-link" title="GitHub">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/leena-nawar-976094230/" target="_blank" class="social-link" title="LinkedIn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="/cdn-cgi/l/email-protection#432f26262d226d222f2e3637222a312a03263b222e332f266d202c2e" class="social-link" title="Email">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Leena Nawar Almutairi. Built with passion for quality engineering.</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active nav link
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Testimonial submission function
+        function submitTestimonial() {
+            const name = document.getElementById('testimonial-name').value.trim();
+            const position = document.getElementById('testimonial-position').value;
+            const company = document.getElementById('testimonial-company').value.trim();
+            const text = document.getElementById('testimonial-text').value.trim();
+
+            // Validation
+            if (!name || !position || !text) {
+                alert('Please fill in all required fields (Name, Position, and Feedback)');
+                return;
+            }
+
+            if (text.length < 20) {
+                alert('Please provide a more detailed feedback (minimum 20 characters)');
+                return;
+            }
+
+            // Create new testimonial card
+            const testimonialsList = document.getElementById('testimonials-list');
+            
+            // Remove "no testimonials" message if it exists
+            const noTestimonials = testimonialsList.querySelector('.no-testimonials');
+            if (noTestimonials) {
+                noTestimonials.remove();
+            }
+            
+            const newTestimonial = document.createElement('div');
+            newTestimonial.className = 'testimonial-card animate-on-scroll animated';
+            
+            const displayInfo = company ? `${position} at ${company}` : position;
+            
+            newTestimonial.innerHTML = `
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">${escapeHtml(text)}</p>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <h4>${escapeHtml(name)}</h4>
+                        <p>${escapeHtml(displayInfo)}</p>
+                    </div>
+                </div>
+            `;
+
+            // Add to the top of the list with animation
+            testimonialsList.insertBefore(newTestimonial, testimonialsList.firstChild);
+            
+            // Scroll to the new testimonial
+            setTimeout(() => {
+                newTestimonial.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+
+            // Clear form
+            document.getElementById('testimonial-name').value = '';
+            document.getElementById('testimonial-position').value = '';
+            document.getElementById('testimonial-company').value = '';
+            document.getElementById('testimonial-text').value = '';
+
+            // Show success message
+            showSuccessMessage();
+        }
+
+        // Helper function to escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Show success message
+        function showSuccessMessage() {
+            const message = document.createElement('div');
+            message.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--accent);
+                color: var(--primary);
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                font-family: 'IBM Plex Mono', monospace;
+                font-weight: 500;
+                box-shadow: 0 10px 40px rgba(0, 255, 163, 0.3);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            message.textContent = '✓ Thank you for your feedback!';
+            document.body.appendChild(message);
+
+            setTimeout(() => {
+                message.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => message.remove(), 300);
+            }, 3000);
+        }
+
+        // Add animations for success message
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);    </script>
+</body>
+</html>
